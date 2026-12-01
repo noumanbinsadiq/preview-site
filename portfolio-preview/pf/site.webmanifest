@@ -1,0 +1,22 @@
+{
+ "name": "Nouman Sadiq",
+ "short_name": "Nouman Sadiq",
+ "start_url": "/portfolio-preview/",
+ "scope": "/portfolio-preview/",
+ "display": "browser",
+ "background_color": "#F7F5F0",
+ "theme_color": "#F7F5F0",
+ "icons": [
+  {
+   "src": "/portfolio-preview/pf/img/favicon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/portfolio-preview/pf/img/favicon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

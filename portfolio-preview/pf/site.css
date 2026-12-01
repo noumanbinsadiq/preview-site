@@ -4,6 +4,124 @@
 /* waive 38ii (italic display): the second hero line is a whole clause in Instrument Serif italic at its own size, as PLAN.md §C asks; no single accented word anywhere */
 /* waive 65 (cream paper + serif): the paper and gold are Boss's own written brief (portfolio-2026/PLAN.md §C); the serif is used for whole passages, never as an accent word */
 
+/* self-hosted Google Fonts (OFL): Archivo 800 wdth125, Instrument Sans 400-600, Instrument Serif */
+/* latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url(fonts/archivo-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url(fonts/archivo-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/instrument-sans-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/instrument-sans-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/instrument-sans-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/instrument-sans-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/instrument-sans-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/instrument-sans-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/instrument-serif-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/instrument-serif-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/instrument-serif-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root{
   --c-paper:#F7F5F0; --c-raised:#FFFDF8; --c-ink:#121210; --c-ink-dim:#5E5A52; --c-rule:#E3DED3;
   --c-gold:#C9A84C; --c-gold-ink:#8A6B1F; --c-gold-wash:#EFE6CC; --c-night:#0B0B09; --c-night-ink:#F2EFE9; --c-night-dim:#A8A398; --c-night-line:#2A2925; --c-body:#25241F; --c-shade:rgba(18,18,16,.22);
@@ -67,7 +185,7 @@ h3{font-size:var(--s2);letter-spacing:-.015em;line-height:1.1}
 .out::after{content:"\2197";display:inline-block;margin-left:.3em;font-size:.85em}
 
 /* ---------- hero ---------- */
-.hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 68px),860px);display:flex;align-items:center;padding:48px 0 64px}
+.hero{position:relative;isolation:isolate;min-height:calc(100svh - 68px);display:flex;align-items:center;padding:48px 0 64px}
 .field{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .field canvas,.field svg{position:absolute;inset:0;width:100%;height:100%}
 .field::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 28% 52%,var(--c-paper) 30%,color-mix(in srgb,var(--c-paper) 0%,transparent) 78%)}
@@ -336,10 +454,40 @@ dialog.sheet::backdrop{background:var(--c-shade)}
 .progress{position:fixed;left:0;top:0;width:100%;height:2px;background:var(--c-gold);transform-origin:left;transform:scaleX(var(--sp,0));z-index:60;pointer-events:none}
 .areas button:focus-visible,.index a:focus-visible,.foot a:focus-visible,.nav a:focus-visible{outline:2px solid var(--c-gold-ink);outline-offset:3px}
 
+
+/* ---------- v4.2: living backgrounds behind the paper sections (same lattice as the hero, fainter; paused off-screen) ---------- */
+.live-bg{position:relative;isolation:isolate}
+.rail{--fade:var(--c-raised)}
+.field.faint{opacity:.55}
+.field.faint::after{background:linear-gradient(180deg,var(--fade,var(--c-paper)) 0%,color-mix(in srgb,var(--fade,var(--c-paper)) 25%,transparent) 30%,color-mix(in srgb,var(--fade,var(--c-paper)) 25%,transparent) 70%,var(--fade,var(--c-paper)) 100%)}
+/* the count: a slow gold octagon shimmer behind 100+ */
+.tally h2 .big{position:relative;isolation:isolate;display:inline-block}
+.tally h2 .big::before{content:"";position:absolute;z-index:-1;left:-6%;top:50%;width:1.25em;aspect-ratio:1;transform:translateY(-50%);clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);background:conic-gradient(from 0deg,var(--c-gold-wash),color-mix(in srgb,var(--c-gold) 35%,var(--c-paper)),var(--c-gold-wash),var(--c-paper),var(--c-gold-wash));opacity:.7;animation:shimmer 14s linear infinite}
+@keyframes shimmer{to{transform:translateY(-50%) rotate(360deg)}}
+/* the nine areas: a gold line sweeps under a row on hover and stays while it is open */
+.areas>li{position:relative}
+.areas>li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--c-gold),var(--c-gold-ink));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);pointer-events:none}
+.areas>li:hover::after,.areas>li.open::after{transform:scaleX(1)}
+/* the Brands section: faint trade routes with gold travelling along them */
+.trade{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:.55}
+.trade .r{fill:none;stroke:var(--c-rule);stroke-width:1.2}
+.trade .g{fill:none;stroke:var(--c-gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:40 1400;stroke-dashoffset:1440;animation:route 11s linear infinite;animation-play-state:paused}
+.trade .d circle{fill:var(--c-paper);stroke:var(--c-gold-ink);stroke-width:1.5}
+.live .trade .g{animation-play-state:running}
+@keyframes route{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.tally h2 .big::before{animation:none}.trade .g{display:none}}
+
+/* v4.3 craft fixes (CRITIQUE.md B) */
+.hero .lede{text-wrap:balance}
+.stop.s2019{grid-column:23/span 5}
+/* every screenshot framed on the paper: gold hairline, soft shadow */
+.shot{border:1px solid var(--c-gold-ink);padding:10px;background:var(--c-raised);box-shadow:0 26px 50px -30px rgba(18,18,16,.38)}
+.shot img{outline:1px solid var(--c-rule)}
+
 /* ---------- phone ---------- */
 @media (max-width:900px){
   .nav a:not(.talk){display:none}
-  .hero{min-height:auto;padding:28px 0 56px}
+  .hero{min-height:calc(100svh - 68px);padding:24px 0 104px}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .portrait{justify-self:start;width:100%;order:-1;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:8px}
   .portrait .ring{display:none}

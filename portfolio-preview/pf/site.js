@@ -222,6 +222,12 @@
     counters.forEach(function (el) { el.textContent = '0'; io.observe(el); });
   }
 
+  /* ---------- v4.2: CSS-animated backgrounds run only while on screen ---------- */
+  if ('IntersectionObserver' in w) {
+    var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('live', e.isIntersecting); }); });
+    d.querySelectorAll('[data-live]').forEach(function (el) { lio.observe(el); });
+  }
+
   /* ---------- v4: thin gold reading-progress line ---------- */
   var bar = d.querySelector('.progress');
   if (bar) {
