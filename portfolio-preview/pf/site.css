@@ -395,7 +395,7 @@ dialog.sheet::backdrop{background:var(--c-shade)}
 
 /* ---------- motion: the one orchestrated entrance ---------- */
 .js .mark .n-stroke{animation:draw 1.3s var(--ease) both .1s}
-.js .mark .n-dot{animation:drop .6s var(--ease) both 1.2s}
+.js .mark .n-dot{animation:drop .5s var(--ease) both .5s}
 @keyframes draw{from{stroke-dashoffset:120}}
 @keyframes drop{from{transform:translateY(-14px);opacity:0}}
 .js .hero h1 .l1,.js .hero h1 .l2,.js .hero .lede,.js .hero .actions,.js .portrait{animation:rise 1s var(--ease) both}
