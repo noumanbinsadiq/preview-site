@@ -75,6 +75,8 @@
   sl.addEventListener('focusin', function () { focus = true; state(); });
   sl.addEventListener('focusout', function () { focus = false; state(); });
   new IntersectionObserver(function (es) { seen = es[0].isIntersecting; state(); }).observe(sl);
+  // phones: the bottom bar shows only once the slider has scrolled out of view
+  new IntersectionObserver(function (es) { d.body.classList.toggle('dock-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(sl);
   d.addEventListener('visibilitychange', state);
   // swipe / drag; a tap on a side slide brings it to the centre
   var vp = sl.querySelector('.viewport'), x0 = null, moved = 0;

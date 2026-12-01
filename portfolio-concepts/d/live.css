@@ -10,7 +10,8 @@
   --lv-gold-text:#D4B45E;--lv-g2:#F0C36A;--lv-g3:#C9A84C;--lv-aura:.22;--lv-shadow:0 40px 110px -40px rgba(0,0,0,.95);
   --c-paper:#0B0B09;--c-raised:#141412;--c-ink:#F2EFE9;--c-body:#D9D5CC;--c-ink-dim:#A8A398;--c-rule:#2A2925;--c-gold-ink:#D4B45E;--c-gold-wash:#2A2414;--c-shade:rgba(0,0,0,.55)}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="light"] .lvslider .slide[data-pos="1"],:root[data-theme="light"] .lvslider .slide[data-pos="-1"]{filter:none;opacity:.42}
+:root[data-theme="light"] .lvslider .slide[data-pos="1"],:root[data-theme="light"] .lvslider .slide[data-pos="-1"]{filter:none;opacity:.8}
+:root[data-theme="light"] .lvslider .slide[data-pos="1"] a,:root[data-theme="light"] .lvslider .slide[data-pos="-1"] a{box-shadow:0 20px 50px -34px rgba(18,18,16,.4)}
 html,body{background:var(--lv-bg)}
 body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 .lv-wrap{max-width:1360px;margin:0 auto;padding:0 var(--lv-gut)}
@@ -221,4 +222,27 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
   .lvh .talk{display:none}
   .lvhero{padding-top:calc(60px + 24px)}
   .lvfoot .disp{font-size:clamp(2.2rem,11vw,3rem)}
+}
+
+/* ---------- phones: the bottom bar waits until the slider has gone by; the hero always fits above it ---------- */
+@media (max-width:900px){
+  body:not(.dock-on) .dock{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .lvfoot .legal{padding-bottom:1.8rem}
+  .lvhero{padding-bottom:calc(56px + 10px + 16px + env(safe-area-inset-bottom))}
+}
+@media (max-width:900px) and (max-height:760px){
+  .lvhero{padding-top:calc(60px + 12px);padding-bottom:16px}
+  .lvhero .top{gap:.8rem;margin-bottom:1.1rem}
+  .lvhero h1{font-size:clamp(1.9rem,8.6vw,3rem)}
+  .lvhero .sub{font-size:.98rem;line-height:1.45;margin-bottom:1rem}
+  .lvhero .ctas .lv-btn{min-height:44px}
+  .lvhero .meta{margin-top:.8rem}
+  .lvhero .meta b{font-size:.95rem;margin-bottom:2px}
+  .lvslider{--sw:78vw;--caph:50px}
+  .lvslider .cap b{font-size:.9rem}
+  .lvslider .cap .t span{font-size:.74rem}
+  .lvslider .bar{margin-top:10px}
+  .lvslider .ctrl{margin-top:4px}
+  .lvslider .arrows button{width:36px;height:36px}
 }
