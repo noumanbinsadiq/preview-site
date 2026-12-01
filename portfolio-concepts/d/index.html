@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('ns-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add('js')})()</script>
 <title>Concept D · Nouman Sadiq, systems architect and business strategist</title>
 <meta name="description" content="Concept D: the live site's hero and footer around the v4 portfolio middle.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0B0B09">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B09" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="pf/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="pf/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="pf/site.css">
-<link rel="stylesheet" href="live.css?v=2">
+<link rel="stylesheet" href="live.css?v=3">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -20,26 +22,25 @@
 <header class="lvh"><div class="lv-wrap">
   <a class="brand" href="./" aria-label="Nouman Sadiq, home"><svg viewBox="14 11 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="n-stroke" d="M20 46 V18 L44 46 V18" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><circle class="n-dot" cx="47" cy="17" r="4"></circle></svg><span>NOUMAN SADIQ</span></a>
   <nav aria-label="Main"><a class="l" href="/portfolio-preview/work/">Work</a><a class="l" href="/portfolio-preview/approach/">Approach</a><a class="l" href="/portfolio-preview/commerce/">Commerce</a><a class="l" href="/portfolio-preview/about/">About</a>
+    <button class="lv-theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg></button>
     <a class="lv-btn talk" href="/portfolio-preview/contact/">Talk to me</a></nav>
 </div></header>
 <main id="main">
-<section class="lvhero lv-dark lv-grid" aria-labelledby="h-hero">
-  <div class="lv-cv cv-net" aria-hidden="true"></div>
-  <div class="lv-wrap"><div class="grid">
-    <div>
-      <span class="lv-eyebrow lv-up"><em>Nouman Sadiq</em><span class="rest"> · Systems architect &amp; business strategist</span></span>
+<section class="lvhero" aria-labelledby="h-hero">
+  <div class="lv-wrap">
+    <div class="top">
       <h1 id="h-hero"><span class="lv-mask"><span>Results,</span></span><span class="lv-mask"><span class="g" style="transition-delay:.12s">Architected<span class="dot">.</span></span></span></h1>
-      <p class="sub lv-up" style="transition-delay:.3s">I&rsquo;m Nouman Sadiq. I design business systems. I answer for the results.</p>
-      <div class="ctas lv-up" style="transition-delay:.42s"><a class="lv-btn gold" href="/portfolio-preview/work/">See the work</a><a class="lv-btn" href="/portfolio-preview/contact/">Talk to me</a></div>
-      <div class="meta lv-up" style="transition-delay:.55s"><span><b>2011</b>In business since</span><span><b>1996</b>Computing since</span><span><b>100+</b>Systems built</span></div>
+      <div class="side lv-up" style="transition-delay:.3s">
+        <p class="sub">I&rsquo;m Nouman Sadiq. I design business systems. I answer for the results.</p>
+        <div class="ctas"><a class="lv-btn gold" href="/portfolio-preview/work/">See the work</a><a class="lv-btn" href="/portfolio-preview/contact/">Talk to me</a></div>
+        <div class="meta"><span><b>2011</b>In business since</span><span><b>1996</b>Computing since</span><span><b>100+</b>Systems built</span></div>
+      </div>
     </div>
-    <div class="lvshow" role="region" aria-roledescription="carousel" aria-label="Flagship work"><div class="stage"><ul class="slides"><li class="sl p0" data-i="0"><a href="/portfolio-preview/work/dunsol/" tabindex="0"><span class="im"><img src="work/dunsol-560.webp" srcset="work/dunsol-560.webp 560w, work/dunsol-1120.webp 1120w" sizes="(max-width: 900px) 80vw, 560px" width="560" height="350" alt="Dunsol: A building company on one screen" fetchpriority="high" decoding="async"></span><span class="cap"><span class="no">01</span><b>Dunsol</b><span class="ln">A building company on one screen</span><span class="go" aria-hidden="true">View &rarr;</span></span></a></li><li class="sl" data-i="1"><a href="/portfolio-preview/work/roomveil/" tabindex="-1"><span class="im"><img src="work/roomveil-560.webp" srcset="work/roomveil-560.webp 560w, work/roomveil-1120.webp 1120w" sizes="(max-width: 900px) 80vw, 560px" width="560" height="350" alt="Roomveil: See the room first. Buy just enough."  decoding="async"></span><span class="cap"><span class="no">02</span><b>Roomveil</b><span class="ln">See the room first. Buy just enough.</span><span class="go" aria-hidden="true">View &rarr;</span></span></a></li><li class="sl" data-i="2"><a href="/portfolio-preview/work/nodpeak/" tabindex="-1"><span class="im"><img src="work/nodpeak-560.webp" srcset="work/nodpeak-560.webp 560w, work/nodpeak-1120.webp 1120w" sizes="(max-width: 900px) 80vw, 560px" width="560" height="350" alt="Nodpeak: Easier to trust. Easier to find."  decoding="async"></span><span class="cap"><span class="no">03</span><b>Nodpeak</b><span class="ln">Easier to trust. Easier to find.</span><span class="go" aria-hidden="true">View &rarr;</span></span></a></li><li class="sl" data-i="3"><a href="/portfolio-preview/work/noadsave/" tabindex="-1"><span class="im"><img src="work/noadsave-560.webp" srcset="work/noadsave-560.webp 560w, work/noadsave-1120.webp 1120w" sizes="(max-width: 900px) 80vw, 560px" width="560" height="350" alt="NoAdSave: Save any video. No ads." loading="lazy" decoding="async"></span><span class="cap"><span class="no">04</span><b>NoAdSave</b><span class="ln">Save any video. No ads.</span><span class="go" aria-hidden="true">View &rarr;</span></span></a></li><li class="sl" data-i="4"><a href="/portfolio-preview/work/wip-schedule-engine/" tabindex="-1"><span class="im"><img src="work/wip-560.webp" srcset="work/wip-560.webp 560w, work/wip-1120.webp 1120w" sizes="(max-width: 900px) 80vw, 560px" width="560" height="350" alt="Bank-ready job reports: Your books in. A bank-ready report out." loading="lazy" decoding="async"></span><span class="cap"><span class="no">05</span><b>Bank-ready job reports</b><span class="ln">Your books in. A bank-ready report out.</span><span class="go" aria-hidden="true">View &rarr;</span></span></a></li><li class="sl" data-i="5"><a href="/portfolio-preview/work/commerce-instruments/" tabindex="-1"><span class="im"><img src="work/seller-560.webp" srcset="work/seller-560.webp 560w, work/seller-1120.webp 1120w" sizes="(max-width: 900px) 80vw, 560px" width="560" height="350" alt="Seller tools: Six free tools for sellers" loading="lazy" decoding="async"></span><span class="cap"><span class="no">06</span><b>Seller tools</b><span class="ln">Six free tools for sellers</span><span class="go" aria-hidden="true">View &rarr;</span></span></a></li></ul><span class="c c1" aria-hidden="true"></span><span class="c c2" aria-hidden="true"></span><span class="c c3" aria-hidden="true"></span><span class="c c4" aria-hidden="true"></span></div><ol class="tabs" aria-label="Choose a project"><li><button type="button" data-i="0" aria-current="true"><span>01</span>Dunsol</button></li><li><button type="button" data-i="1"><span>02</span>Roomveil</button></li><li><button type="button" data-i="2"><span>03</span>Nodpeak</button></li><li><button type="button" data-i="3"><span>04</span>NoAdSave</button></li><li><button type="button" data-i="4"><span>05</span>Bank-ready job reports</button></li><li><button type="button" data-i="5"><span>06</span>Seller tools</button></li></ol></div>
-  </div></div>
+    <div class="lvslider" role="region" aria-roledescription="carousel" aria-label="Flagship work" tabindex="0"><div class="viewport"><ul class="track"><li class="slide" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 6: Dunsol"><a href="/portfolio-preview/work/dunsol/" tabindex="0"><img src="work/dunsol-640.webp" srcset="work/dunsol-640.webp 640w, work/dunsol-1280.webp 1280w" sizes="(max-width: 900px) 86vw, 760px" width="640" height="360" alt="Dunsol: A building company on one screen" fetchpriority="high" decoding="async" draggable="false"><span class="cap"><span class="no">01</span><span class="t"><b>Dunsol</b><span>A building company on one screen</span></span><span class="go">View work <span aria-hidden="true">&rarr;</span></span></span></a></li><li class="slide" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 6: Roomveil"><a href="/portfolio-preview/work/roomveil/" tabindex="-1"><img src="work/roomveil-640.webp" srcset="work/roomveil-640.webp 640w, work/roomveil-1280.webp 1280w" sizes="(max-width: 900px) 86vw, 760px" width="640" height="360" alt="Roomveil: See the room first. Buy just enough."  decoding="async" draggable="false"><span class="cap"><span class="no">02</span><span class="t"><b>Roomveil</b><span>See the room first. Buy just enough.</span></span><span class="go">View work <span aria-hidden="true">&rarr;</span></span></span></a></li><li class="slide" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 6: Nodpeak"><a href="/portfolio-preview/work/nodpeak/" tabindex="-1"><img src="work/nodpeak-640.webp" srcset="work/nodpeak-640.webp 640w, work/nodpeak-1280.webp 1280w" sizes="(max-width: 900px) 86vw, 760px" width="640" height="360" alt="Nodpeak: Easier to trust. Easier to find." loading="lazy" decoding="async" draggable="false"><span class="cap"><span class="no">03</span><span class="t"><b>Nodpeak</b><span>Easier to trust. Easier to find.</span></span><span class="go">View work <span aria-hidden="true">&rarr;</span></span></span></a></li><li class="slide" data-i="3" role="group" aria-roledescription="slide" aria-label="4 of 6: NoAdSave"><a href="/portfolio-preview/work/noadsave/" tabindex="-1"><img src="work/noadsave-640.webp" srcset="work/noadsave-640.webp 640w, work/noadsave-1280.webp 1280w" sizes="(max-width: 900px) 86vw, 760px" width="640" height="360" alt="NoAdSave: Save any video. No ads." loading="lazy" decoding="async" draggable="false"><span class="cap"><span class="no">04</span><span class="t"><b>NoAdSave</b><span>Save any video. No ads.</span></span><span class="go">View work <span aria-hidden="true">&rarr;</span></span></span></a></li><li class="slide" data-i="4" role="group" aria-roledescription="slide" aria-label="5 of 6: Job reports"><a href="/portfolio-preview/work/wip-schedule-engine/" tabindex="-1"><img src="work/wip-640.webp" srcset="work/wip-640.webp 640w, work/wip-1280.webp 1280w" sizes="(max-width: 900px) 86vw, 760px" width="640" height="360" alt="Job reports: Your books in. A bank-ready report out." loading="lazy" decoding="async" draggable="false"><span class="cap"><span class="no">05</span><span class="t"><b>Job reports</b><span>Your books in. A bank-ready report out.</span></span><span class="go">View work <span aria-hidden="true">&rarr;</span></span></span></a></li><li class="slide" data-i="5" role="group" aria-roledescription="slide" aria-label="6 of 6: Seller tools"><a href="/portfolio-preview/work/commerce-instruments/" tabindex="-1"><img src="work/seller-640.webp" srcset="work/seller-640.webp 640w, work/seller-1280.webp 1280w" sizes="(max-width: 900px) 86vw, 760px" width="640" height="360" alt="Seller tools: Six free tools for sellers"  decoding="async" draggable="false"><span class="cap"><span class="no">06</span><span class="t"><b>Seller tools</b><span>Six free tools for sellers</span></span><span class="go">View work <span aria-hidden="true">&rarr;</span></span></span></a></li></ul></div><div class="bar" aria-hidden="true"><i></i></div><div class="ctrl"><div class="arrows"><button type="button" class="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="dots"><button type="button" class="dot" data-i="0" aria-label="Show Dunsol"></button><button type="button" class="dot" data-i="1" aria-label="Show Roomveil"></button><button type="button" class="dot" data-i="2" aria-label="Show Nodpeak"></button><button type="button" class="dot" data-i="3" aria-label="Show NoAdSave"></button><button type="button" class="dot" data-i="4" aria-label="Show Job reports"></button><button type="button" class="dot" data-i="5" aria-label="Show Seller tools"></button></div><span class="count" aria-hidden="true"><b>01</b> / 06</span></div></div>
+  </div>
 </section>
-<div class="lvtick lv-dark" aria-hidden="true"><div class="run"><em>Whole-business systems</em><span>Building tools</span><span>Sales and growth</span><em>Smart helpers</em><span>Data and insight</span><span>Safe and steady</span><em>Selling across borders</em><span>For the public</span><span>Try before you buy</span><span>100+ systems built</span><em>Whole-business systems</em><span>Building tools</span><span>Sales and growth</span><em>Smart helpers</em><span>Data and insight</span><span>Safe and steady</span><em>Selling across borders</em><span>For the public</span><span>Try before you buy</span><span>100+ systems built</span></div></div>
-<div class="lvrule" aria-hidden="true"></div>
 <div class="lvmid">
-<div class="lvbg" aria-hidden="true"><div class="stick"><div class="lv-cv cv-net ink"></div></div></div>
+<div class="lvaura" aria-hidden="true"><div class="stick"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div></div>
 <section class="rail live-bg" aria-labelledby="h-eras">
   <div class="wrap">
     <div class="rail-head"><h2 id="h-eras">Three eras, first-hand</h2><p>Before the internet, with it, and now with AI. I&rsquo;ve worked through all three.</p></div>
@@ -60,14 +61,10 @@
       <div class="creed"><p>Nobody wants a mattress. They want good sleep.</p>
       <p>I work the same way. You don&rsquo;t buy software from me. You get the result: a business that is clear, calm, and keeps running when you step away.</p></div>
     </div>
-    <div class="tenets">
-      <div class="tenet"><h3>People first</h3><p>Every business is a promise. My systems help you keep it.</p></div>
-      <div class="tenet"><h3>Ahead of the change</h3><p>I&rsquo;ve seen business change three times: before the internet, with it, and now with AI. The winners knew what their tools were for.</p></div>
     </div>
-  </div>
 </section>
 
-<section class="sec live-bg" aria-labelledby="h-count" style="padding-top:0">
+<section class="sec live-bg" aria-labelledby="h-count">
   <div class="wrap">
     <div class="sec-head tally"><h2 id="h-count"><span class="big" aria-hidden="true"><span class="num" data-count="100">100</span><span class="plus">+</span></span><span class="vh">100+ systems built in nine areas</span></h2>
       <p><b>Systems built, in nine areas.</b> Open an area to see some.</p></div>
@@ -75,28 +72,19 @@
   </div>
 </section>
 
-<section class="sec live-bg" aria-labelledby="h-work" style="padding-top:0">
+<section class="sec live-bg" aria-labelledby="h-work">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-work">Flagship work</h2><p>Real problems. Real systems.</p></div>
     <ul class="index"><li><a href="/portfolio-preview/work/dunsol/" data-peek="pf/img/dunsol-640.webp"><span class="name">Dunsol</span><span class="what">A building company on one screen</span><span class="state"><b>Live</b></span></a></li><li><a href="/portfolio-preview/work/roomveil/" data-peek="pf/img/roomveil-640.webp"><span class="name">Roomveil</span><span class="what">See the room first. Buy just enough.</span><span class="state"><b>Live, free</b></span></a></li><li><a href="/portfolio-preview/work/nodpeak/" data-peek="pf/img/nodpeak-640.webp"><span class="name">Nodpeak</span><span class="what">Easier to trust. Easier to find.</span><span class="state"><b>Open source</b></span></a></li><li><a href="/portfolio-preview/work/noadsave/" data-peek="pf/img/noadsave-640.webp"><span class="name">NoAdSave</span><span class="what">Save any video. No ads.</span><span class="state"><b>Live, free</b></span></a></li><li><a href="/portfolio-preview/work/wip-schedule-engine/" data-peek="pf/img/wip-640.webp"><span class="name">Bank-ready job reports</span><span class="what">Your books in. A bank-ready report out.</span><span class="state"><b>Live</b></span></a></li><li><a href="/portfolio-preview/work/commerce-instruments/"><span class="name">Seller tools</span><span class="what">Six free tools for sellers</span><span class="state"><b>Live</b></span></a></li><li><a href="/portfolio-preview/work/permit-intelligence/"><span class="name">Permit leads</span><span class="what">Public permits become today’s calls</span><span class="state"><b></b></span></a></li><li><a href="/portfolio-preview/work/outbound/"><span class="name">Outreach on its own</span><span class="what">Outreach that runs on its own</span><span class="state"><b></b></span></a></li></ul><div class="peek" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
   </div>
 </section>
 
-<section class="sec commerce-sec live-bg" aria-labelledby="h-com" style="padding-top:24px" data-live>
-  <svg class="trade" viewBox="0 0 1460 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="r" d="M80 300 Q320 210 560 360"/><path class="g" d="M80 300 Q320 210 560 360" style="animation-delay:-0.0s"/><path class="r" d="M330 140 Q545 0 760 120"/><path class="g" d="M330 140 Q545 0 760 120" style="animation-delay:-1.7s"/><path class="r" d="M560 360 Q770 150 980 300"/><path class="g" d="M560 360 Q770 150 980 300" style="animation-delay:-3.4s"/><path class="r" d="M760 120 Q980 30 1200 170"/><path class="g" d="M760 120 Q980 30 1200 170" style="animation-delay:-5.1s"/><path class="r" d="M980 300 Q1180 180 1380 330"/><path class="g" d="M980 300 Q1180 180 1380 330" style="animation-delay:-6.8s"/><path class="r" d="M80 300 Q420 -30 760 120"/><path class="g" d="M80 300 Q420 -30 760 120" style="animation-delay:-8.5s"/><path class="r" d="M560 360 Q880 80 1200 170"/><path class="g" d="M560 360 Q880 80 1200 170" style="animation-delay:-10.2s"/><path class="r" d="M330 140 Q655 20 980 300"/><path class="g" d="M330 140 Q655 20 980 300" style="animation-delay:-11.9s"/><path class="r" d="M760 120 Q1070 -30 1380 330"/><path class="g" d="M760 120 Q1070 -30 1380 330" style="animation-delay:-13.6s"/><g class="d"><circle cx="80" cy="300" r="4"/><circle cx="330" cy="140" r="4"/><circle cx="560" cy="360" r="4"/><circle cx="760" cy="120" r="4"/><circle cx="980" cy="300" r="4"/><circle cx="1200" cy="170" r="4"/><circle cx="1380" cy="330" r="4"/></g></svg>
+<section class="sec commerce-sec live-bg" aria-labelledby="h-com" data-live>
   <div class="ribbon" aria-hidden="true"><div class="run"><span>Amazon</span><i>Walmart</i><span>TikTok Shop</span><i>Shopify</i><span>eBay</span><i>Temu</i><span>Amazon</span><i>Walmart</i><span>TikTok Shop</span><i>Shopify</i><span>eBay</span><i>Temu</i></div></div>
-  <div class="wrap commerce" style="margin-top:72px">
+  <div class="wrap commerce">
     <div><h2 id="h-com">Brands for investors</h2>
-      <p class="lede" style="margin-top:20px">Since 2019, I&rsquo;ve built brands for investors. From factory to front door.</p>
-      <p style="margin-top:24px"><a class="link" href="/portfolio-preview/commerce/">The commerce record</a></p></div>
-    <ul class="craft">
-      <li><b>Global sourcing</b><span>Factories, samples, packaging, freight</span></li>
-      <li><b>Private label</b><span>Product pick to launch</span></li>
-      <li><b>FDA and CPSIA</b><span>Rules met before shipping</span></li>
-      <li><b>LUCID</b><span>Packaging sign-up for Germany</span></li>
-      <li><b>USPTO</b><span>Trademarks and brand protection</span></li>
-      <li><b>Six storefronts</b><span>One product, six stores</span></li>
-    </ul>
+      <p class="lede">Since 2019, I&rsquo;ve built brands for investors. From factory to front door.</p>
+      <p><a class="link" href="/portfolio-preview/commerce/">The commerce record</a></p></div>
   </div>
 </section>
 
@@ -104,20 +92,15 @@
   <figure class="ph"><div class="fr"><picture><source type="image/avif" srcset="pf/img/nouman-400.avif 400w, pf/img/nouman-500.avif 500w" sizes="(max-width: 600px) 120px, 192px">
     <img src="pf/img/nouman-400.webp" srcset="pf/img/nouman-400.webp 400w, pf/img/nouman-500.webp 500w" sizes="(max-width: 600px) 120px, 192px" width="400" height="500" loading="lazy" decoding="async" alt="Nouman Sadiq in a black suit, hand at his chin, against gold dust"></picture></div>
     <span class="c c1" aria-hidden="true"></span><span class="c c2" aria-hidden="true"></span><span class="c c3" aria-hidden="true"></span><span class="c c4" aria-hidden="true"></span></figure>
-  <div class="tx"><span class="lv-eyebrow"><em>About me</em></span>
-    <h2 id="h-me">Nouman Sadiq</h2>
+  <div class="tx"><h2 id="h-me">Nouman Sadiq</h2>
     <p class="role">Systems architect &amp; business strategist</p>
     <p class="line">In business since 2011. At a computer since 1996.</p>
     <a class="more" href="/portfolio-preview/about/">More about me <span aria-hidden="true">&rarr;</span></a></div>
 </div></div></section>
 </div>
 </main>
-<div class="lvrule" aria-hidden="true"></div>
-<div class="lvtick lv-dark rev" aria-hidden="true"><div class="run"><em>Whole-business systems</em><span>Building tools</span><span>Sales and growth</span><em>Smart helpers</em><span>Data and insight</span><span>Safe and steady</span><em>Selling across borders</em><span>For the public</span><span>Try before you buy</span><span>100+ systems built</span><em>Whole-business systems</em><span>Building tools</span><span>Sales and growth</span><em>Smart helpers</em><span>Data and insight</span><span>Safe and steady</span><em>Selling across borders</em><span>For the public</span><span>Try before you buy</span><span>100+ systems built</span></div></div>
-<footer class="lvfoot lv-dark lv-grid">
-  <div class="lv-cv cv-net" aria-hidden="true"></div>
+<footer class="lvfoot">
   <div class="lv-wrap">
-    <span class="lv-eyebrow lv-up">Results, architected.</span>
     <h2 class="disp"><span class="lv-mask"><span>Tell me the</span></span><span class="lv-mask"><span style="transition-delay:.1s">outcome you</span></span><span class="lv-mask"><span style="transition-delay:.2s">want<span class="dot">.</span></span></span></h2>
     <p class="lead lv-up">I&rsquo;ll tell you what&rsquo;s possible.</p>
     <div class="ctas lv-up"><a class="lv-btn gold" href="mailto:info@noumansadiq.com">Write to me</a><a class="lv-btn" href="https://wa.me/19299394060">WhatsApp</a></div>
@@ -135,6 +118,6 @@
   <a href="/portfolio-preview/work/">Work</a><a href="/portfolio-preview/about/">About</a><a class="talk" href="/portfolio-preview/contact/">Talk</a>
 </nav>
 <script src="pf/site.js" defer></script>
-<script type="module" src="live.js?v=2"></script>
+<script src="live.js?v=3" defer></script>
 </body>
 </html>
