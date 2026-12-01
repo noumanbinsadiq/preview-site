@@ -107,8 +107,9 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 .lvmid>section{padding-top:clamp(96px,12vw,168px)!important;padding-bottom:clamp(40px,5vw,72px)!important;border:0!important;background:transparent!important}
 .lvmid>section:last-of-type{padding-bottom:clamp(96px,12vw,168px)!important}
 .lvmid .tally h2 .big::before{display:none}
+.lvmid .wrap.commerce{margin-top:clamp(56px,7vw,88px)}
 .lvmid .index .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lvaura{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.lvaura{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
 .lvaura .stick{position:sticky;top:0;height:100vh;height:100lvh;opacity:var(--lv-aura);overflow:hidden}
 .lvaura i{position:absolute;display:block;border-radius:50%;will-change:transform;
   background:radial-gradient(circle at 50% 50%,rgba(201,168,76,.85) 0%,rgba(201,168,76,.6) 14%,rgba(201,168,76,.34) 30%,rgba(201,168,76,.15) 45%,rgba(201,168,76,.05) 58%,rgba(201,168,76,0) 70%)}
