@@ -228,6 +228,12 @@
     d.querySelectorAll('[data-live]').forEach(function (el) { lio.observe(el); });
   }
 
+  /* ---------- v4.5: the phone bar steps aside while the footer's own ask is on screen ---------- */
+  var ask = d.querySelector('.foot .ask');
+  if (ask && 'IntersectionObserver' in w) {
+    new IntersectionObserver(function (es) { d.body.classList.toggle('at-foot', es[0].isIntersecting); }, { rootMargin: '0px 0px -10% 0px' }).observe(ask);
+  }
+
   /* ---------- v4: thin gold reading-progress line ---------- */
   var bar = d.querySelector('.progress');
   if (bar) {
