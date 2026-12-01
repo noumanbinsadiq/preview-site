@@ -484,6 +484,26 @@ dialog.sheet::backdrop{background:var(--c-shade)}
 .shot{border:1px solid var(--c-gold-ink);padding:10px;background:var(--c-raised);box-shadow:0 26px 50px -30px rgba(18,18,16,.38)}
 .shot img{outline:1px solid var(--c-rule)}
 
+/* v4.4 header: one tidy row at every width; Talk button never wraps, gold sweep on hover */
+.top .wrap{gap:16px}
+.mark{min-width:0}
+.mark span{min-width:0;white-space:nowrap}
+.mark small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{flex:none}
+.nav a.talk{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;isolation:isolate;overflow:hidden;transition:color .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease)}
+.nav a.talk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c-gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a.talk:hover,.nav a.talk:focus-visible{background:transparent;color:var(--c-ink);border-color:var(--c-gold)}
+.nav a.talk:hover::before,.nav a.talk:focus-visible::before{transform:scaleX(1)}
+.nav a.talk:active{transform:scale(.97)}
+@media (max-width:480px){
+  .top .wrap{height:60px;gap:12px}
+  .mark{gap:10px}
+  .mark svg{width:26px;height:26px}
+  .mark small{font-size:.7rem}
+  .nav a.talk{min-height:38px;padding:0 13px;font-size:.88rem;margin-left:0}
+}
+@media (max-width:399px){.mark small{display:none}}
+
 /* ---------- phone ---------- */
 @media (max-width:900px){
   .nav a:not(.talk){display:none}
@@ -522,6 +542,4 @@ dialog.sheet::backdrop{background:var(--c-shade)}
   .dock a.talk{background:var(--c-gold);color:var(--c-ink)}
   .ledger th{width:auto}
 }
-@media (max-width:420px){
-  .mark small{display:none}
-}
+
