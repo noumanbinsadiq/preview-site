@@ -45,8 +45,8 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 :root[data-theme="light"] .lv-theme .sun,:root[data-theme="dark"] .lv-theme .moon{opacity:0;transform:rotate(-60deg) scale(.6)}
 
 /* ---------- hero: headline block, then the work slider as the centrepiece ---------- */
-.lvhero{position:relative;padding:calc(72px + clamp(2.5rem,6vh,4.5rem)) 0 clamp(4rem,9vh,6rem);color:var(--lv-ink);overflow:hidden}
-.lvhero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:end;margin-bottom:clamp(2.5rem,6vh,4rem)}
+.lvhero{position:relative;padding:calc(72px + clamp(1.5rem,4.5vh,3.5rem)) 0 clamp(4rem,9vh,6rem);color:var(--lv-ink);overflow:hidden}
+.lvhero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:end;margin-bottom:clamp(2rem,4.5vh,3rem)}
 .lvhero h1{margin:0;font-family:"Archivo",sans-serif;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.94;font-size:clamp(2.3rem,5vw,4.9rem);color:var(--lv-ink)}
 .lvhero h1 .lv-mask{white-space:nowrap}
 .lvhero h1 .g{background:linear-gradient(100deg,var(--lv-ink) 0%,var(--lv-ink) 30%,var(--lv-g2) 72%,var(--lv-g3) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -55,41 +55,40 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 .lv-mask>span{display:block}
 .lvhero .sub{font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.55;color:var(--lv-ink);max-width:34ch;margin:0 0 1.5rem}
 .lvhero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.lvhero .meta{margin-top:1.8rem;display:flex;gap:28px;flex-wrap:wrap;font:400 .6875rem/1.4 var(--lv-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lv-faint)}
+.lvhero .meta{margin-top:1.4rem;display:flex;gap:28px;flex-wrap:wrap;font:400 .6875rem/1.4 var(--lv-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lv-faint)}
 .lvhero .meta b{display:block;font:700 1.25rem/1 var(--lv-mono);letter-spacing:.02em;color:var(--lv-gold-text);margin-bottom:6px}
 
 /* the slider: large centre slide, neighbours turned away in 3D, autoplay with a progress bar */
-.lvslider{--sw:min(760px,58vw);position:relative;outline:none}
+.lvslider{--sw:min(660px,50vw);--caph:74px;position:relative;outline:none}
 .lvslider:focus-visible .viewport{outline:2px solid var(--lv-gold-text);outline-offset:10px;border-radius:14px}
-.lvslider .viewport{position:relative;height:calc(var(--sw) * .5625);perspective:1800px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.lvslider .viewport{position:relative;height:calc(var(--sw) * .5625 + var(--caph));perspective:1800px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .lvslider.drag .viewport{cursor:grabbing}
-.lvslider .track{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
-.lvslider .slide{position:absolute;top:0;left:50%;width:var(--sw);margin-left:calc(var(--sw) / -2);aspect-ratio:16/9;opacity:0;pointer-events:none;
+.lvslider .reel{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
+.lvslider .slide{position:absolute;top:0;left:50%;width:var(--sw);margin-left:calc(var(--sw) / -2);opacity:0;pointer-events:none;
   transform:translateX(0) scale(.6);transition:transform 1s var(--lv-ease),opacity .8s var(--lv-ease),filter 1s var(--lv-ease)}
-.lvslider .slide a{position:relative;display:block;height:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(201,168,76,.5);background:var(--lv-raise);box-shadow:var(--lv-shadow);color:#fff;text-decoration:none}
-.lvslider img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--lv-ease)}
+.lvslider .slide a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(201,168,76,.5);background:var(--lv-raise);box-shadow:var(--lv-shadow);color:#fff;text-decoration:none}
+.lvslider img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform 1.4s var(--lv-ease)}
 .lvslider .slide[data-pos="0"]{opacity:1;transform:none;pointer-events:auto;z-index:3}
 .lvslider .slide[data-pos="0"] a:hover img{transform:scale(1.025)}
 .lvslider .slide[data-pos="1"]{opacity:.5;transform:translateX(80%) scale(.74) rotateY(-16deg);pointer-events:auto;z-index:2;filter:saturate(.6)}
 .lvslider .slide[data-pos="-1"]{opacity:.5;transform:translateX(-80%) scale(.74) rotateY(16deg);pointer-events:auto;z-index:2;filter:saturate(.6)}
 .lvslider .slide[data-pos="2"]{transform:translateX(140%) scale(.55) rotateY(-24deg)}
 .lvslider .slide[data-pos="-2"]{transform:translateX(-140%) scale(.55) rotateY(24deg)}
-.lvslider .cap{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:end;padding:56px 24px 20px;
-  background:linear-gradient(180deg,transparent,rgba(8,8,7,.86) 62%);opacity:0;transform:translateY(10px);transition:opacity .6s var(--lv-ease) .25s,transform .8s var(--lv-ease) .25s}
-.lvslider .slide[data-pos="0"] .cap{opacity:1;transform:none}
-.lvslider .cap .no{font:700 .8125rem/1 var(--lv-mono);color:var(--lv-gold);letter-spacing:.1em;padding-bottom:4px}
+.lvslider .cap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;height:var(--caph);box-sizing:border-box;padding:0 22px;
+  background:#121210;border-top:1px solid rgba(201,168,76,.35)}
+.lvslider .cap .no{font:700 .8125rem/1 var(--lv-mono);color:var(--lv-gold);letter-spacing:.1em}
 .lvslider .cap .t{min-width:0}
 .lvslider .cap b,.lvslider .cap .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lvslider .cap b{font:800 1.35rem/1.15 "Archivo",sans-serif;font-stretch:115%;text-transform:uppercase;color:#F2EFE9}
-.lvslider .cap .t span{font-size:.98rem;line-height:1.4;color:rgba(242,239,233,.78);margin-top:4px}
-.lvslider .cap .go{font:400 .6875rem/1 var(--lv-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lv-gold);white-space:nowrap;padding-bottom:5px}
+.lvslider .cap b{font:800 1.12rem/1.15 "Archivo",sans-serif;font-stretch:115%;text-transform:uppercase;color:#F2EFE9}
+.lvslider .cap .t span{font-size:.9rem;line-height:1.35;color:rgba(242,239,233,.72);margin-top:3px}
+.lvslider .cap .go{font:400 .6875rem/1 var(--lv-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lv-gold);white-space:nowrap}
 .lvslider .slide a:focus-visible{outline:2px solid var(--lv-gold);outline-offset:4px}
-.lvslider .bar{width:var(--sw);height:2px;margin:28px auto 0;background:var(--lv-line);overflow:hidden;border-radius:2px}
+.lvslider .bar{width:var(--sw);height:2px;margin:22px auto 0;background:var(--lv-line);overflow:hidden;border-radius:2px}
 .lvslider .bar i{display:block;height:100%;background:var(--lv-gold);transform-origin:left;transform:scaleX(0)}
 .lvslider.play .bar i{animation:lvfill var(--dur,5200ms) linear forwards}
 .lvslider.paused .bar i{animation-play-state:paused}
 @keyframes lvfill{to{transform:scaleX(1)}}
-.lvslider .ctrl{width:var(--sw);margin:16px auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.lvslider .ctrl{width:var(--sw);margin:10px auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .lvslider .arrows{display:flex;gap:8px}
 .lvslider .arrows button{appearance:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--lv-line);background:transparent;color:var(--lv-ink);cursor:pointer;transition:border-color .25s,background-color .25s}
 .lvslider .arrows button:hover{border-color:var(--lv-gold);background:rgba(201,168,76,.1)}
@@ -99,7 +98,7 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 .lvslider .dot::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--lv-line);box-shadow:inset 0 0 0 1px var(--lv-faint);transition:width .4s var(--lv-ease),background-color .3s,border-radius .4s}
 .lvslider .dot[aria-current]::before{width:26px;border-radius:4px;background:var(--lv-gold);box-shadow:none}
 .lvslider button:focus-visible{outline:2px solid var(--lv-gold-text);outline-offset:2px}
-.lvslider .count{justify-self:end;font:400 .75rem/1 var(--lv-mono);letter-spacing:.14em;color:var(--lv-faint)}
+.lvslider .count{justify-self:end;white-space:nowrap;font:400 .75rem/1 var(--lv-mono);letter-spacing:.14em;color:var(--lv-faint)}
 .lvslider .count b{color:var(--lv-ink);font-weight:700}
 
 /* ---------- the middle: v4's words, a slow gold light behind them (no grid, no network) ---------- */
@@ -109,13 +108,14 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 .lvmid .tally h2 .big::before{display:none}
 .lvmid .index .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvaura{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.lvaura .stick{position:sticky;top:0;height:100vh;height:100lvh;opacity:var(--lv-aura)}
+.lvaura .stick{position:sticky;top:0;height:100vh;height:100lvh;opacity:var(--lv-aura);overflow:hidden}
 .lvaura i{position:absolute;display:block;border-radius:50%;will-change:transform;
-  background:radial-gradient(circle at 50% 50%,rgba(201,168,76,.9) 0%,rgba(201,168,76,.35) 32%,rgba(201,168,76,0) 68%)}
+  background:radial-gradient(circle at 50% 50%,rgba(201,168,76,.85) 0%,rgba(201,168,76,.6) 14%,rgba(201,168,76,.34) 30%,rgba(201,168,76,.15) 45%,rgba(201,168,76,.05) 58%,rgba(201,168,76,0) 70%);filter:blur(30px)}
 .lvaura .a1{width:62vmax;height:62vmax;left:-18vmax;top:-14vmax;animation:lvdrift1 46s ease-in-out infinite alternate}
 .lvaura .a2{width:54vmax;height:54vmax;right:-20vmax;top:22vh;animation:lvdrift2 58s ease-in-out infinite alternate;opacity:.75}
 .lvaura .a3{width:40vmax;height:40vmax;left:30vw;bottom:-22vmax;animation:lvdrift3 52s ease-in-out infinite alternate;opacity:.6}
 .lvmid:not(.run) .lvaura i{animation-play-state:paused}
+.lvaura .stick::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes lvdrift1{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14vw,10vh,0) scale(1.12)}100%{transform:translate3d(6vw,26vh,0) scale(.92)}}
 @keyframes lvdrift2{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-16vw,-8vh,0) scale(.9)}100%{transform:translate3d(-6vw,14vh,0) scale(1.1)}}
 @keyframes lvdrift3{0%{transform:translate3d(0,0,0) scale(.95)}100%{transform:translate3d(-20vw,-18vh,0) scale(1.15)}}
@@ -182,14 +182,17 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
   .lvhero .ctas .lv-btn{width:100%;padding:0 12px;min-height:50px}
   .lvhero .meta{margin-top:1.3rem;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:20px;font-size:.6rem;letter-spacing:.08em}
   .lvhero .meta b{font-size:1.05rem;margin-bottom:4px}
-  .lvslider{--sw:86vw}
+  .lvslider{--sw:86vw;--caph:60px}
+  .lvslider .dot{padding:14px 4px}
+  .lvslider .dot::before{width:7px;height:7px}
+  .lvslider .dot[aria-current]::before{width:20px}
   .lvslider .viewport{perspective:none}
   .lvslider .slide[data-pos="1"]{transform:translateX(96%) scale(.88);opacity:.45}
   .lvslider .slide[data-pos="-1"]{transform:translateX(-96%) scale(.88);opacity:.45}
   .lvslider .slide[data-pos="2"]{transform:translateX(190%) scale(.8)}
   .lvslider .slide[data-pos="-2"]{transform:translateX(-190%) scale(.8)}
   .lvslider .slide a{border-radius:10px}
-  .lvslider .cap{padding:40px 14px 12px;gap:10px}
+  .lvslider .cap{padding:0 14px;gap:10px}
   .lvslider .cap b{font-size:1rem}
   .lvslider .cap .t span{font-size:.8rem}
   .lvslider .cap .go{display:none}
@@ -199,6 +202,7 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
   .lvmid>section{padding-top:84px!important;padding-bottom:24px!important}
   .lvmid>section:last-of-type{padding-bottom:84px!important}
   .lvaura .a3{display:none}
+  .lvaura i{filter:none}
   .lvfoot .cols{grid-template-columns:1fr 1fr;gap:2rem}
   .lvfoot .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .lvfoot .ctas .lv-btn{width:100%}
