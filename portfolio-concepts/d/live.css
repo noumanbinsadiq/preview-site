@@ -227,9 +227,14 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
 /* ---------- phones: the bottom bar waits until the slider has gone by; the hero always fits above it ---------- */
 @media (max-width:900px){
   body:not(.dock-on) .dock{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
-  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(56px + 10px + 24px + env(safe-area-inset-bottom))}
   .lvfoot .legal{padding-bottom:1.8rem}
-  .lvhero{padding-bottom:calc(56px + 10px + 16px + env(safe-area-inset-bottom))}
+  .lvhero{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .lvhero>.lv-wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between;width:100%;box-sizing:border-box}
+  .lvfoot .disp{font-size:clamp(1.9rem,10.4vw,3rem);max-width:none}
+  .lvfoot .mail{font-size:clamp(.92rem,4.6vw,1.2rem);overflow-wrap:anywhere}
+  .lvfoot .legal{flex-direction:column;align-items:flex-start;gap:8px}
+  .lvfoot .legal nav{gap:6px 18px}
 }
 @media (max-width:900px) and (max-height:760px){
   .lvhero{padding-top:calc(60px + 12px);padding-bottom:16px}
@@ -245,4 +250,13 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
   .lvslider .bar{margin-top:10px}
   .lvslider .ctrl{margin-top:4px}
   .lvslider .arrows button{width:36px;height:36px}
+}
+@media (max-width:900px) and (max-height:620px){
+  .lvhero{padding-top:calc(60px + 8px);padding-bottom:12px}
+  .lvhero .top{gap:.6rem;margin-bottom:.8rem}
+  .lvhero h1{font-size:clamp(1.8rem,8vw,2.6rem)}
+  .lvhero .sub{font-size:.92rem;margin-bottom:.8rem}
+  .lvhero .meta{margin-top:.6rem;font-size:.56rem}
+  .lvslider{--sw:70vw;--caph:46px}
+  .lvslider .bar{margin-top:8px}
 }
