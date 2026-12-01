@@ -260,3 +260,7 @@ body{transition:background-color .4s var(--lv-ease),color .4s var(--lv-ease)}
   .lvslider{--sw:70vw;--caph:46px}
   .lvslider .bar{margin-top:8px}
 }
+@media (max-width:420px){
+  .lvfoot .legal{font-size:.62rem;letter-spacing:.06em}
+  .lvfoot .legal nav{gap:6px 14px}
+}
