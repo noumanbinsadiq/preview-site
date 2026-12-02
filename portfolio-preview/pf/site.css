@@ -723,13 +723,14 @@ body{transition:background-color .35s var(--ease),color .35s var(--ease)}
   clip-path:polygon(calc(var(--ch) - .5px) 0,calc(100% - var(--ch) + .5px) 0,100% calc(var(--ch) - .5px),100% calc(100% - var(--ch) + .5px),calc(100% - var(--ch) + .5px) 100%,calc(var(--ch) - .5px) 100%,0 calc(100% - var(--ch) + .5px),0 calc(var(--ch) - .5px))}
 .sc-shot{position:relative;aspect-ratio:8/5;overflow:hidden;background:var(--c-gold-wash);
   clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-.sc-shot img{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.045);transition:transform 2.4s var(--ease)}
+.sc-shot picture{display:block;width:100%;height:100%}
+.sc-shot img{width:100%;height:100%;object-fit:contain;object-position:center;transform:scale(1.025);transition:transform 2.4s var(--ease)}
 .slide.is-on .sc-shot img{transform:none}
 .sc-shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-ink) 10%,transparent);pointer-events:none}
-.sc-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag tag" "name links" "line line";gap:2px 16px;align-items:baseline;padding:13px 8px 13px;flex:1}
+.sc-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag links" "name name" "line line";gap:2px 16px;align-items:baseline;padding:13px 8px 13px;flex:1}
 .sc-tag{grid-area:tag;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-gold-ink);margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .sc-tag::before{content:"";width:7px;height:7px;background:var(--c-gold);clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
-.sc-name{grid-area:name;font-size:clamp(1.3rem,.9rem + .9vw,1.7rem);letter-spacing:-.02em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.06em}
+.sc-name{grid-area:name;margin-top:2px;font-size:clamp(1.3rem,.9rem + .9vw,1.7rem);letter-spacing:-.02em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.06em}
 .sc-line{grid-area:line;margin:6px 0 0;color:var(--c-ink-dim);font-size:.95rem;line-height:1.45;min-height:calc(2 * 1.45em)}
 .sc-links{grid-area:links;display:flex;gap:14px;align-items:baseline;white-space:nowrap;font-size:.9rem;font-weight:600}
 .sc-badge{display:none;position:absolute;left:8px;bottom:8px;z-index:2;font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-gold-ink);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--c-raised) 92%,transparent);border:1px solid color-mix(in srgb,var(--c-gold) 55%,transparent)}
@@ -790,11 +791,14 @@ html:not(.js) .sc-bar{display:none}
   .hero.has-show .wrap{gap:12px}
   .showcase{--ch:11px;width:100%;margin:4px 0 6px}
   /* shot height comes from the screen height, so the whole hero fits the first screen */
-  .sc-shot{aspect-ratio:auto;height:clamp(104px,min(calc((100vw - 58px) / 1.6),calc(100svh - 440px)),220px)}
+  /* the shot keeps its exact 8:5 shape (nothing cropped); on short screens it narrows instead */
+  .sc-shot{--k:466px;aspect-ratio:8/5;width:min(100%,max(180px,calc((100svh - var(--k)) * 1.6)));margin-inline:auto;background:transparent}
   .sc-in{padding:7px 7px 0}
-  .sc-meta{grid-template-areas:"name links" "line line";padding:10px 4px 10px;gap:0 10px}
+  .sc-meta{grid-template-areas:"name" "line" "links";grid-template-columns:minmax(0,1fr);padding:9px 4px 9px;gap:0}
+  .sc-links{margin-top:4px}
+  .sc-line{min-height:0!important}
   .sc-tag{display:none}
-  .sc-badge{display:block}
+  .sc-badge{display:none}
   .sc-name{font-size:1.12rem}
   .sc-line{font-size:.84rem;margin-top:3px;line-height:1.35;min-height:calc(2 * 1.35em);text-align:left}
   .sc-links{font-size:.8rem;gap:10px}
@@ -839,4 +843,38 @@ html:not(.js) .sc-bar{display:none}
   .me-txt h2{font-size:1.4rem}
   .me-role{font-size:.92rem}
   .me-line{font-size:.92rem;margin-bottom:10px}
+}
+
+/* v6.1: short phones drop the sub-line so the slider's screen can stay whole */
+@media (max-width:480px) and (max-height:619px){
+  .hero.has-show .lede{display:none}
+  .sc-shot{--k:412px}
+}
+@media (max-width:480px){.hero.has-show .wrap>div:first-child{width:100%}}
+
+
+/* v6.2: plates scale with their frame */
+.sc-shot{container-type:inline-size}
+.dh-word{font-size:clamp(1.5rem,13cqi,3.1rem)}
+.sc-plate.sl b{font-size:clamp(1.25rem,10cqi,2.5rem)}
+.dh-chips em{font-size:clamp(.6rem,2.7cqi,.78rem);padding:.35em 1.05em}
+.sc-plate{gap:clamp(8px,4cqi,16px)}
+
+/* v6.2: frosted glass header and phone bar; the chat icon on every Talk button */
+.top{background:color-mix(in srgb,var(--c-paper) 66%,transparent);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid color-mix(in srgb,var(--c-ink) 8%,transparent);box-shadow:0 10px 30px -24px rgba(18,18,16,.35)}
+.top.scrolled{border-bottom-color:color-mix(in srgb,var(--c-ink) 10%,transparent)}
+:root[data-theme="dark"] .top{background:color-mix(in srgb,#0E0D0B 60%,transparent);border-bottom-color:rgba(255,255,255,.1);box-shadow:0 10px 30px -22px rgba(0,0,0,.8)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top,:root[data-theme="dark"] .top{background:var(--c-paper)}}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.talk{gap:8px;min-height:44px}
+.nav a.talk .ico{margin-top:1px}
+@media (max-width:900px){
+  .dock{background:color-mix(in srgb,var(--c-paper) 66%,transparent);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid color-mix(in srgb,var(--c-ink) 8%,transparent);border-radius:999px;box-shadow:0 14px 34px -14px rgba(18,18,16,.35),0 2px 6px -2px rgba(18,18,16,.12)}
+  :root[data-theme="dark"] .dock{background:color-mix(in srgb,#0E0D0B 60%,transparent);border-color:rgba(255,255,255,.1);box-shadow:0 16px 36px -12px rgba(0,0,0,.75)}
+  .dock a{color:var(--c-ink);gap:7px;min-height:46px}
+  .dock a[aria-current="page"]{background:var(--c-ink);color:var(--c-paper)}
+  .dock a.talk{background:var(--c-gold);color:var(--c-on-gold)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock,:root[data-theme="dark"] .dock{background:var(--c-raised)}}
 }
