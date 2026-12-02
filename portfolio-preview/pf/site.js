@@ -5,6 +5,25 @@
   var still = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = w.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* ---------- v5: light / dark. Follows the device until the toggle is used; the choice is remembered ---------- */
+  var mq = w.matchMedia ? w.matchMedia('(prefers-color-scheme: dark)') : null;
+  var tbtn = d.querySelector('.theme');
+  function applyTheme(t, save) {
+    root.setAttribute('data-theme', t);
+    if (save) { root.setAttribute('data-theme-set', '1'); try { localStorage.setItem('ns-theme', t); } catch (e) {} }
+    d.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'dark' ? '#0E0D0B' : '#F7F5F0'); });
+    if (tbtn) { tbtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); tbtn.setAttribute('aria-label', t === 'dark' ? 'Light mode' : 'Dark mode'); }
+    var ev; try { ev = new Event('ns-theme'); } catch (e) { ev = d.createEvent('Event'); ev.initEvent('ns-theme', false, false); }
+    root.dispatchEvent(ev);
+  }
+  if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', mq && mq.matches ? 'dark' : 'light');
+  applyTheme(root.getAttribute('data-theme'), false);
+  if (tbtn) tbtn.addEventListener('click', function () { applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
+  if (mq) {
+    var follow = function (e) { if (!root.getAttribute('data-theme-set')) applyTheme(e.matches ? 'dark' : 'light', false); };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+
   /* header hairline once the page moves */
   var top = d.querySelector('.top');
   function onScrollHead() { if (top) top.classList.toggle('scrolled', w.scrollY > 8); }
@@ -18,10 +37,10 @@
     var c = d.createElement('canvas'), x = c.getContext('2d');
     host.appendChild(c);
     var W, H, dpr, side, R, ap, pitch, cols, rows, base, pulses = [], pointer = { x: -999, y: -999 }, run = false, raf = 0, t0 = performance.now();
-    var css = getComputedStyle(root);
-    var INK = css.getPropertyValue('--c-ink').trim() || '#121210';
-    var GOLD = css.getPropertyValue('--c-gold').trim() || '#C9A84C';
-    var GOLDI = css.getPropertyValue('--c-gold-ink').trim() || '#8A6B1F';
+    /* v5: one colour for the whole field, the gold of the dot beside the N in the logo */
+    var GOLD = '#C9A84C', DARK = false;
+    function readTheme() { DARK = root.getAttribute('data-theme') === 'dark'; var g = getComputedStyle(root).getPropertyValue('--c-gold').trim(); if (g) GOLD = g; }
+    readTheme();
     var K = Math.PI / 180;
     function vert(cx, cy, k) { var a = (-22.5 + 45 * k) * K; return [cx + R * Math.cos(a), cy - R * Math.sin(a)]; }
     function center(i, j) { return [i * pitch + (j % 2 ? 0 : 0), j * pitch]; }
@@ -34,12 +53,13 @@
       cols = Math.ceil(W / pitch) + 2; rows = Math.ceil(H / pitch) + 2;
       base = d.createElement('canvas'); base.width = c.width; base.height = c.height;
       var b = base.getContext('2d'); b.scale(dpr, dpr);
-      b.strokeStyle = INK; b.globalAlpha = 0.085; b.lineWidth = 1;
-      for (var i = -1; i < cols; i++) for (var j = -1; j < rows; j++) { oct(b, i * pitch, j * pitch); b.stroke(); }
+      /* each octagon drawn on its own, slightly inset, so no square gaps or graph-paper lines appear */
+      b.strokeStyle = GOLD; b.globalAlpha = DARK ? 0.16 : 0.3; b.lineWidth = 1;
+      for (var i = -1; i < cols; i++) for (var j = -1; j < rows; j++) { oct(b, i * pitch, j * pitch, .84); b.stroke(); }
       pulses = []; var n = W < 700 ? 4 : 7; for (var p = 0; p < n; p++) pulses.push(newPulse());
       if (still) paintStill();
     }
-    function oct(g, cx, cy) { g.beginPath(); for (var k = 0; k < 8; k++) { var v = vert(cx, cy, k); k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]); } g.closePath(); }
+    function oct(g, cx, cy, sc) { sc = sc || 1; g.beginPath(); for (var k = 0; k < 8; k++) { var v = vert(cx, cy, k); v = [cx + (v[0] - cx) * sc, cy + (v[1] - cy) * sc]; k ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]); } g.closePath(); }
     function newPulse() {
       return { i: Math.floor(Math.random() * cols), j: Math.floor(Math.random() * rows), u: Math.random() * 8, dir: Math.random() < .5 ? 1 : -1, sp: 1.1 + Math.random() * .9, trail: [] };
     }
@@ -74,8 +94,8 @@
       for (var i = -1; i < cols; i++) for (var j = -1; j < rows; j++) {
         var cx = i * pitch, cy = j * pitch, wv = Math.sin(ts * .35 + (cx * .6 + cy) * .006);
         var dx = cx - pointer.x, dy = cy - pointer.y, dd = Math.sqrt(dx * dx + dy * dy), near = Math.max(0, 1 - dd / 190);
-        if (wv > .93) { oct(x, cx, cy); x.globalAlpha = (wv - .93) * 1.6; x.fillStyle = GOLD; x.fill(); }
-        if (near > 0) { oct(x, cx, cy); x.globalAlpha = near * .75; x.strokeStyle = GOLDI; x.lineWidth = 1.2; x.stroke(); }
+        if (wv > .93) { oct(x, cx, cy, .84); x.globalAlpha = (wv - .93) * (DARK ? 1.1 : 1.6); x.fillStyle = GOLD; x.fill(); }
+        if (near > 0) { oct(x, cx, cy, .84); x.globalAlpha = near * .75; x.strokeStyle = GOLD; x.lineWidth = 1.2; x.stroke(); }
       }
       x.lineCap = 'round'; x.lineJoin = 'round';
       for (var p = 0; p < pulses.length; p++) {
@@ -87,18 +107,19 @@
           x.globalAlpha = s / tr.length * .9; x.strokeStyle = GOLD; x.lineWidth = 2;
           x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke();
         }
-        var h = tr[tr.length - 1]; x.globalAlpha = 1; x.fillStyle = GOLDI; x.beginPath(); x.arc(h[0], h[1], 2.6, 0, 7); x.fill();
+        var h = tr[tr.length - 1]; x.globalAlpha = 1; x.fillStyle = GOLD; x.beginPath(); x.arc(h[0], h[1], 2.6, 0, 7); x.fill();
       }
       x.globalAlpha = 1;
     }
     function paintStill() {
       x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.drawImage(base, 0, 0);
-      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = GOLD; x.globalAlpha = .22;
-      for (var n = 0; n < 9; n++) { oct(x, Math.floor(Math.random() * cols) * pitch, Math.floor(Math.random() * rows) * pitch); x.fill(); }
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = GOLD; x.globalAlpha = DARK ? .14 : .22;
+      for (var n = 0; n < 9; n++) { oct(x, Math.floor(Math.random() * cols) * pitch, Math.floor(Math.random() * rows) * pitch, .84); x.fill(); }
       x.globalAlpha = 1;
     }
     size();
     var rt; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
+    root.addEventListener('ns-theme', function () { readTheme(); size(); });
     if (still) return;
     if (finePointer) host.parentElement.addEventListener('pointermove', function (e) { var r = host.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
     if (finePointer) host.parentElement.addEventListener('pointerleave', function () { pointer.x = pointer.y = -999; });
@@ -233,6 +254,12 @@
   if (ask && 'IntersectionObserver' in w) {
     new IntersectionObserver(function (es) { d.body.classList.toggle('at-foot', es[0].isIntersecting); }, { rootMargin: '0px 0px -10% 0px' }).observe(ask);
   }
+
+  /* ---------- v5: the phone bar waits until the hero (or page head) has scrolled away ---------- */
+  var heroEl = d.querySelector('.hero, .page-head');
+  if (heroEl && 'IntersectionObserver' in w) {
+    new IntersectionObserver(function (es) { var e = es[0]; d.body.classList.toggle('dock-on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(heroEl);
+  } else { d.body.classList.add('dock-on'); }
 
   /* ---------- v4: thin gold reading-progress line ---------- */
   var bar = d.querySelector('.progress');
