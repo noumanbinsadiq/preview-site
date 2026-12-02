@@ -270,3 +270,63 @@
     w.addEventListener('resize', prog); prog();
   }
 })();
+
+/* ---------- v6: the hero project slider. Autoplays with a gold progress line; pauses on hover, focus, off-screen and hidden tabs;
+   arrows, dots, keys and swipe; reduced motion = no autoplay and a plain fade (CSS). ---------- */
+(function () {
+  var d = document, w = window, sc = d.querySelector('.showcase');
+  if (!sc) return;
+  var still = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage = sc.querySelector('.sc-stage'), slides = [].slice.call(sc.querySelectorAll('.slide'));
+  var dots = [].slice.call(sc.querySelectorAll('.sc-dots button')), num = sc.querySelector('.sc-count b'), bar = sc.querySelector('.sc-prog i');
+  var n = slides.length, i = 0, DUR = 6500, t = 0, last = 0, hover = false, focus = false, seen = true;
+  if (n < 2) return;
+  function pad(k) { return (k < 10 ? '0' : '') + k; }
+  function prog(p) { if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')'; }
+  function show(k, dir) {
+    k = (k + n) % n; if (k === i) return;
+    stage.classList.toggle('back', dir < 0);
+    slides.forEach(function (s, j) {
+      var on = j === k;
+      s.classList.toggle('is-on', on);
+      s.classList.toggle('is-out', j === i);
+      if (on) { s.removeAttribute('aria-hidden'); s.inert = false; s.removeAttribute('inert'); }
+      else { s.setAttribute('aria-hidden', 'true'); s.inert = true; s.setAttribute('inert', ''); }
+    });
+    dots.forEach(function (b, j) { if (j === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (num) num.textContent = pad(k + 1);
+    i = k; t = 0; prog(0);
+  }
+  function user(k, dir) { show(k, dir); t = 0; }
+  sc.querySelector('.sc-prev').addEventListener('click', function () { user(i - 1, -1); });
+  sc.querySelector('.sc-next').addEventListener('click', function () { user(i + 1, 1); });
+  dots.forEach(function (b, j) { b.addEventListener('click', function () { user(j, j > i ? 1 : -1); }); });
+  sc.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); user(i + 1, 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); user(i - 1, -1); }
+  });
+  /* swipe (touch and pen); a swipe never also follows a link */
+  var sx = 0, sy = 0, down = false, swiped = false;
+  stage.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; down = true; swiped = false; sx = e.clientX; sy = e.clientY; }, { passive: true });
+  stage.addEventListener('pointerup', function (e) {
+    if (!down) return; down = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = true; user(dx < 0 ? i + 1 : i - 1, dx < 0 ? 1 : -1); }
+  });
+  stage.addEventListener('pointercancel', function () { down = false; });
+  stage.addEventListener('click', function (e) { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+  sc.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  sc.addEventListener('pointerleave', function () { hover = false; });
+  sc.addEventListener('focusin', function () { focus = true; stage.setAttribute('aria-live', 'polite'); });
+  sc.addEventListener('focusout', function (e) { if (!sc.contains(e.relatedTarget)) { focus = false; stage.setAttribute('aria-live', 'off'); } });
+  if (still) { stage.setAttribute('aria-live', 'polite'); return; }
+  if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(sc);
+  function tick(now) {
+    w.requestAnimationFrame(tick);
+    var dt = last ? Math.min(now - last, 100) : 0; last = now;
+    if (hover || focus || !seen || d.hidden) return;
+    t += dt; prog(Math.min(1, t / DUR));
+    if (t >= DUR) show(i + 1, 1);
+  }
+  w.requestAnimationFrame(tick);
+})();
