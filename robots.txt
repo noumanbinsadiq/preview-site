@@ -4,7 +4,6 @@ Allow: /aged-stock/
 Allow: /second-source/
 Allow: /einvoice-gulf/
 Allow: /eu-sell-check/
-Allow: /halal-gate/
 Allow: /expiry-sweep/
 Allow: /front-door/
 Disallow: /
